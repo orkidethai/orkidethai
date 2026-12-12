@@ -1,0 +1,60 @@
+{% comment %}
+  Standard ending for every page, in the page's language: contact with map,
+  copyright bar, and the script for the phone side menu.
+{% endcomment %}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign t = site.data.i18n[lang] -%}
+<section class="kontakt">
+  <div class="kontakt-container" id="kontakt-jump">
+
+    <div class="row-kontakt">
+
+      <div class="column-kontakt">
+        <h2>{{ t.contact }}</h2>
+        <p>Storgatan 19<br />514 33 Tranemo</p>
+        <p>{{ t.tel }}: <a href="tel:+4632576699">0325 - 766 99</a></p>
+        <p>
+          <a href="https://www.facebook.com/profile.php?id=100048098426376" target="_blank" rel="noopener noreferrer" aria-label="{{ t.facebook }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="60" height="60">
+              <path fill="#3F51B5"
+                d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z" />
+              <path fill="#FFF"
+                d="M34.368,25H31v13h-5V25h-3v-4h3v-2.41c0.002-3.508,1.459-5.59,5.592-5.59H35v4h-2.287C31.104,17,31,17.6,31,18.723V21h4L34.368,25z" />
+            </svg>
+          </a>
+        </p>
+      </div>
+
+      <div class="column-kontakt">
+        <iframe
+          title="{{ t.map_title }}"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2144.629866884216!2d13.350795277330057!3d57.48463947377412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46507b61767df897%3A0x269d07aacee58eb5!2sOrkide%20Thai!5e0!3m2!1ssv!2sse!4v1726866287992!5m2!1ssv!2sse"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    {{ t.copyright }}
+  </p>
+</footer>
+
+<script>
+  // The open and close buttons are links to "#"; stop them from jumping to
+  // the top of the page. The real links in the side menu still navigate.
+  function showSidebar(event) {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+    const sidebar = document.querySelector(".sidebar");
+    sidebar.style.display = "flex";
+  }
+  function hideSidebar(event) {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+    const sidebar = document.querySelector(".sidebar");
+    sidebar.style.display = "none";
+  }
+</script>

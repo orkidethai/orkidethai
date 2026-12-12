@@ -1,0 +1,170 @@
+# English for the texts in _data/menu.yml, used by the /en/ pages.
+# Key: the Swedish text exactly as in menu.yml. Value: the English.
+# Prices, numbers and spice levels stay in menu.yml only. A text missing here
+# shows in Swedish on the English pages; `python3 _tools/check_menu.py` lists
+# any that are missing.
+# Thai and other dish names in their own language (Tom Yum Gong, Sate Gai,
+# Pad Thai, Nasi goreng) stay as they are. Räkor are prawns; stora räkor and
+# jätteräkor are the same king prawns.
+
+# Page structure
+"Kinesiskt och sushi": Chinese and sushi
+"Thai": Thai
+"Kinesiskt": Chinese
+"Sushi": Sushi
+
+# Förrätter
+"Förrätter": Starters
+"Vårrullar": Spring rolls
+"Gör ditt val mellan vegetariska minivårrullar 12 st eller hemgjorda stora vårrullar 2 st": Choose between 12 vegetarian mini spring rolls or 2 large homemade spring rolls
+"Tom Yum Gong": Tom Yum Gong
+"Räksoppa med kokosmjölk och limejuice": Prawn soup with coconut milk and lime juice
+"Tom Yum Gai": Tom Yum Gai
+"Kycklingsoppa med kokosmjölk och limejuice": Chicken soup with coconut milk and lime juice
+"Pekingsoppa": Peking soup
+"Kyckling med grönsaker": Chicken with vegetables
+
+# Grillspett
+"Grillspett": Skewers
+"Sate Gai": Sate Gai
+"Kycklinggrillspett med jordnötssås": Chicken skewers with peanut sauce
+"Sate Moo": Sate Moo
+"Fläskköttsgrillspett med jordnötssås": Pork skewers with peanut sauce
+"Blandade grillspett": Mixed skewers
+"Kycklingfilé, fläskkött med jordnötssås": Chicken fillet and pork with peanut sauce
+"Grillad tofu": Grilled tofu
+"Med jordnötssås": With peanut sauce
+
+# Kycklingfilé, Nötkött, Stora räkor
+"Kycklingfilé": Chicken fillet
+"Stekt kycklingfilé": Stir-fried chicken fillet
+"Med vitlökschili och thailändsk basilika": With garlic chili and Thai basil
+"Med panang curry, kokosmjölk och limeblad": With panang curry, coconut milk and lime leaves
+"Med gul curry, ananas och kokosmjölk": With yellow curry, pineapple and coconut milk
+"Med röd curry, basilika och kokosmjölk": With red curry, basil and coconut milk
+"Med massaman curry, kokosmjölk, ingefära och cashewnötter": With massaman curry, coconut milk, ginger and cashew nuts
+"Med grönsaker och cashewnötter": With vegetables and cashew nuts
+"Med grönsaker och chilipasta": With vegetables and chili paste
+"Friterad kycklingfilé": Deep-fried chicken fillet
+"Med sötsur sås eller currysås": With sweet and sour sauce or curry sauce
+"Nötkött": Beef
+"Biff": Beef
+"Med panang curry, limeblad och kokosmjölk": With panang curry, lime leaves and coconut milk
+"Med massaman curry, ingefära och cashewnötter": With massaman curry, ginger and cashew nuts
+"Stekt biff": Stir-fried beef
+"Stora räkor": King prawns
+"Stekta stora räkor": Stir-fried king prawns
+"Stekta skaldjur": Stir-fried seafood
+"Friterade stora räkor": Deep-fried king prawns
+
+# Specialrätter
+"Specialrätter": Specials
+"Vegetariskt och veganskt finns som alternativ.": Vegetarian and vegan options are available.
+"Stekta grönsaker": Stir-fried vegetables
+"Med ostronsås": With oyster sauce
+"Grönsaker": Vegetables
+"Stekt ris": Fried rice
+"Med kycklingfilé och räkor": With chicken fillet and prawns
+"Stekta äggnudlar": Fried egg noodles
+"Pad Thai": Pad Thai
+"Stekta äggnudlar med kycklingfilé och räkor i ostronsås och nötter": Fried egg noodles with chicken fillet and prawns in oyster sauce with nuts
+
+# Tre små rätter
+"Tre små rätter": Three small dishes
+"Kockens kombination": Chef's combination
+"Friterade jätteräkor med sötsur sås": Deep-fried king prawns with sweet and sour sauce
+"Kycklingfilé på grillspett med jordnötssås": Chicken fillet skewer with peanut sauce
+"Stekt biff med champinjoner och bambuskott": Stir-fried beef with mushrooms and bamboo shoots
+"Stark kombination": Spicy combination
+"Stekt kycklingfilé med stark basilika": Stir-fried chicken fillet with spicy basil
+"Nasi goreng": Nasi goreng
+"Stekt ris med kyckling, biff, räkor och curry": Fried rice with chicken, beef, prawns and curry
+
+# Kinesiska rätter
+"Kinesiska rätter": Chinese dishes
+"Champinjoner och bambuskott": Mushrooms and bamboo shoots
+"Gul curry och grönsaker": Yellow curry and vegetables
+"Ananas": Pineapple
+"Grönsaker i BBQ-sås": Vegetables in BBQ sauce
+"Blandade grönsaker": Mixed vegetables
+"Gul lök och purjolök": Onion and leek
+"Stekt fläskkött": Stir-fried pork
+"Grönsaker i chilipasta": Vegetables in chili paste
+"Grillad anka": Grilled duck
+"Champinjoner": Mushrooms
+"Stekt bläckfisk": Stir-fried squid
+
+# Tillbehör (also the sushi extras)
+"Tillbehör": Extras
+"Extra cashewnötter": Extra cashew nuts
+"Extra sås": Extra sauce
+"Extra ris": Extra rice
+"Extra grönsaker": Extra vegetables
+"Wokade äggnudlar": Wok-fried egg noodles
+"Äggnudlar i stället för ris": Egg noodles instead of rice
+"Grönsaker i stället för ris": Vegetables instead of rice
+
+# Sushi
+"Nigiri": Nigiri
+"Gör din egen sushitallrik (minst 8 bitar). Pris per bit.": Make your own sushi plate (at least 8 pieces). Price per piece.
+"Lax": Salmon
+"Flamberad lax": Seared salmon
+"Crabfish": Crab stick
+"Räkor": Prawns
+"Omelett": Omelette
+"Avokado": Avocado
+"Tofu": Tofu
+"Tonfisk": Tuna
+"Maki/rullar": Maki/rolls
+"Varje sort måste beställas som halv rulle (4&nbsp;bitar) eller hel rulle (8&nbsp;bitar).": Each kind must be ordered as half a roll (4&nbsp;pieces) or a whole roll (8&nbsp;pieces).
+"Friterad kyckling": Fried chicken
+"Rå lax": Raw salmon
+"Friterade räkor": Deep-fried prawns
+"California": California
+"Vegetarisk": Vegetarian
+"Mixed sushi": Mixed sushi
+"Går ej att förändra.": No changes possible.
+"8 bitar": 8 pieces
+"10 bitar": 10 pieces
+"12 bitar": 12 pieces
+"14 bitar": 14 pieces
+"Familjesushi": Family sushi
+"50 bitar": 50 pieces
+"18 nigiri och 32 rullar": 18 nigiri and 32 rolls
+"Extra chilimajonäs": Extra chili mayo
+"Extra sjögrässallad": Extra seaweed salad
+"Extra ingefära": Extra ginger
+
+# Bowl och dumplings
+"Bowl och dumplings": Bowls and dumplings
+"Bowl": Bowl
+"Grillad lax": Grilled salmon
+"Dumplings": Dumplings
+"Kyckling 10 st": Chicken, 10 pcs
+
+# Lunch buffet
+"Onsdag-fredag": Wednesday-Friday
+"11.30-14.00": "11:30-14:00"
+"du får en låda och fyller den själv från buffén": you get a box and fill it yourself from the buffet
+"Ett tiotal varmrätter och sushi": Around ten hot dishes and sushi
+"Wok & curry": Wok & curry
+"Kyckling wok/curry": Chicken wok/curry
+"Biff wok/curry": Beef wok/curry
+"Skaldjur wok/curry": Seafood wok/curry
+"Vegetarisk wok": Vegetarian wok
+"Grillat": Grilled
+"Kinesiskt marinerat fläsk": Chinese marinated pork
+"Grillad kyckling med jordnötssås": Grilled chicken with peanut sauce
+"Friterat": Deep-fried
+"Vegetariska vårrullar": Vegetarian spring rolls
+"Pommes": Fries
+"Till det": On the side
+"Ris": Rice
+"Stekta nudlar": Fried noodles
+"Tom yum-soppa": Tom yum soup
+"Makirullar": Maki rolls
+"Ingår": Included
+"Salladsbuffé": Salad buffet
+"Läsk": Soft drinks
+"Kaffe": Coffee
+"Glass": Ice cream

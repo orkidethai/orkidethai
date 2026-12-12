@@ -1,0 +1,39 @@
+{% comment %}
+  Four photos of the restaurant. Used on the homepage, the lunch buffet
+  and the takeaway menu. Alt texts in the page's language.
+{% endcomment %}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign alts = site.data.i18n[lang].gallery -%}
+<section class="images">
+  <div class="row-images">
+    <div class="column-images">
+      <picture>
+        <source srcset="/pictures/matsal-tavla-orkide-thai.webp" type="image/webp">
+        <img src="/pictures/matsal-tavla-orkide-thai.jpg" alt="{{ alts[0] }}" style="width:100%" width="1400" height="1050" loading="lazy">
+      </picture>
+    </div>
+
+    <div class="column-images">
+      <picture>
+        <source srcset="/pictures/bardisk-kok-orkide-thai.webp" type="image/webp">
+        <img src="/pictures/bardisk-kok-orkide-thai.jpg" alt="{{ alts[1] }}" style="width:100%" width="1400" height="1050" loading="lazy">
+      </picture>
+    </div>
+  </div>
+
+  <div class="row-images">
+    <div class="column-images">
+      <picture>
+        <source srcset="/pictures/matsal-fonster-orkide-thai.webp" type="image/webp">
+        <img src="/pictures/matsal-fonster-orkide-thai.jpg" alt="{{ alts[2] }}" style="width:100%" width="1400" height="1050" loading="lazy">
+      </picture>
+    </div>
+
+    <div class="column-images">
+      <picture>
+        <source srcset="/pictures/soffhorna-orkide-thai.webp" type="image/webp">
+        <img src="/pictures/soffhorna-orkide-thai.jpg" alt="{{ alts[3] }}" style="width:100%" width="1400" height="1050" loading="lazy">
+      </picture>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+{% comment %}
+  Top bar and phone side menu, in the page's language (front matter `lang`).
+  Pass page="takeaway" or page="lunch" to mark the current page. The flag
+  goes to the same page in the other language (front matter `alt_url`).
+{% endcomment %}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign other = site.data.i18n[t.other_lang] -%}
+{%- assign alt_url = page.alt_url | default: other.home_url -%}
+<header>
+  <nav>
+
+    <ul class="navbar">
+      <li><a class="brand" href="{{ t.home_url }}">Orkide Thai</a></li>
+      <li class="hideOnMobile"><a href="{{ t.takeaway_url }}"{% if include.page == "takeaway" %} aria-current="page"{% endif %}>{{ t.takeaway }}</a></li>
+      <li class="hideOnMobile"><a href="{{ t.lunch_url }}"{% if include.page == "lunch" %} aria-current="page"{% endif %}>{{ t.lunch }}</a></li>
+      <li class="hideOnMobile"><a href="#kontakt-jump">{{ t.contact }}</a></li>
+      <li><a href="{{ alt_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}"><img src="{{ t.other_flag }}" alt="{{ t.other_lang_name }}" width="28" height="21"></a></li>
+      <li class="hideOnDesktop" onclick="showSidebar(event)">
+        <a href="#" aria-label="{{ t.open_menu }}">
+          <svg xmlns="http://www.w3.org/2000/svg" height="28" viewBox="0 -960 960 960" width="28" fill="#eff0ed">
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+
+    <ul class="sidebar">
+      <li onclick="hideSidebar(event)">
+        <a href="#" aria-label="{{ t.close_menu }}"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 -960 960 960" width="26"
+            fill="#e8eaed">
+            <path
+              d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+          </svg>
+        </a>
+      </li>
+      <li onclick="hideSidebar(event)"><a href="{{ t.takeaway_url }}"{% if include.page == "takeaway" %} aria-current="page"{% endif %}>{{ t.takeaway }}</a></li>
+      <li onclick="hideSidebar(event)"><a href="{{ t.lunch_url }}"{% if include.page == "lunch" %} aria-current="page"{% endif %}>{{ t.lunch }}</a></li>
+      <li onclick="hideSidebar(event)"><a href="#kontakt-jump">{{ t.contact }}</a></li>
+      <li onclick="hideSidebar(event)"><a href="{{ alt_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}"><img src="{{ t.other_flag }}" alt="{{ t.other_lang_name }}" width="28" height="21"></a></li>
+    </ul>
+
+  </nav>
+</header>

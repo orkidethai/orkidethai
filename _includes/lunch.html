@@ -1,0 +1,38 @@
+{% comment %}
+  The lunch page below the top bar: one light card with the offer at the top,
+  a sub-card per group of buffet dishes, and the takeaway box at the bottom.
+  Needs the variables set by _includes/lunch-text.html.
+{% endcomment %}
+<main class="menu-page lunch-page">
+  <div class="menu-intro">
+    <h1>{{ t.lunch | capitalize }}</h1>
+  </div>
+
+  <div class="menu-paper lunch-card">
+    <div class="lunch-card-head">
+      <p class="lunch-when">{{ days }} {{ hours }}</p>
+      <p class="lunch-price"><span aria-hidden="true">{{ lunch.buffet_price }}{{ t.currency }}</span><span class="visually-hidden">{{ lunch.buffet_price }} {{ t.currency_spoken }}</span></p>
+      <h2 class="lunch-headline">{{ headline }}</h2>
+      <p class="lunch-included">{{ included_sentence }}</p>
+    </div>
+
+    <div class="lunch-groups">
+      {% for row in lunch.rows %}
+      <section class="lunch-group">
+        <h3 class="lunch-group-title">{{ tr[row.label] | default: row.label }}</h3>
+        <ul class="lunch-dishes">
+          {% for item in row.items %}
+          <li>{{ tr[item] | default: item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="lunch-takeaway">
+      <h2>{{ t.lunch_takeaway }} <span aria-hidden="true">{{ lunch.takeaway_price }}{{ t.currency }}</span><span class="visually-hidden">{{ lunch.takeaway_price }} {{ t.currency_spoken }}</span></h2>
+      {%- assign takeaway_desc = tr[lunch.takeaway_desc] | default: lunch.takeaway_desc %}
+      <p>{{ takeaway_desc | capitalize }}.</p>
+    </div>
+  </div>
+</main>

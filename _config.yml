@@ -1,0 +1,5 @@
+# Jekyll config for GitHub Pages. Only used to keep repo-only files off the
+# public site; everything else uses GitHub Pages defaults. The site has no
+# Markdown pages, so every .md file (README and notes) stays unpublished.
+exclude:
+  - "*.md"

@@ -1,0 +1,80 @@
+# Interface texts for the shared parts in _includes/, per language. A page
+# picks its language with `lang:` in its front matter (Swedish if missing).
+# Menu and lunch texts are translated in _data/menu_en.yml instead.
+
+sv:
+  home_url: /
+  takeaway_url: /takeaway/
+  lunch_url: /lunch/
+  takeaway: Takeaway
+  lunch: Lunchbuffé
+  contact: Kontakt
+  other_lang: en
+  other_flag: /svg/flag-gb.svg
+  other_lang_name: English
+  open_menu: Öppna menyn
+  close_menu: Stäng menyn
+  tel: Tel
+  facebook: Besök Orkide Thai på Facebook
+  map_title: Karta till Orkide Thai, Storgatan 19, Tranemo
+  copyright: © 2026 Orkide Thai Restaurang Tranemo. Alla rättigheter förbehållna.
+  gallery:
+    - Tavla och taklampa ovanför soffan i matsalen hos Orkide Thai
+    - Bardisken och köket hos Orkide Thai
+    - Matsalen med bord vid fönstret hos Orkide Thai
+    - Soffhörna med bord i matsalen hos Orkide Thai
+  # Takeaway and lunch pages
+  currency: ":-"
+  currency_spoken: kronor
+  menu_categories: Menykategorier
+  kitchen_closes: Köket stänger 30 minuter innan stängning.
+  lunch_takeaway: Lunchbuffé takeaway
+  lunch_more: Mer om lunchbuffén
+  mild: Mild
+  medium: Medium
+  hot: Stark
+  and: och
+  included: ingår
+  disclaimer: >-
+    Vänligen notera att priser och rätter i menyn är inte alltid uppdaterade
+    och kan skilja sig mot riktiga priset. Om du har frågor är du varmt
+    välkommen att ringa oss på
+  disclaimer_end: Vi hjälper dig gärna!
+
+en:
+  home_url: /en/
+  takeaway_url: /en/takeaway/
+  lunch_url: /en/lunch/
+  takeaway: Takeaway
+  lunch: Lunch buffet
+  contact: Contact
+  other_lang: sv
+  other_flag: /svg/flag-se.svg
+  other_lang_name: Svenska
+  open_menu: Open the menu
+  close_menu: Close the menu
+  tel: Phone
+  facebook: Visit Orkide Thai on Facebook
+  map_title: Map to Orkide Thai, Storgatan 19, Tranemo
+  copyright: © 2026 Orkide Thai Restaurant Tranemo. All rights reserved.
+  gallery:
+    - Painting and pendant lamp above the booth in the dining room at Orkide Thai
+    - The bar counter and kitchen at Orkide Thai
+    - The dining room with tables by the window at Orkide Thai
+    - Corner booth with tables in the dining room at Orkide Thai
+  currency: " kr"
+  currency_spoken: kronor
+  menu_categories: Menu categories
+  kitchen_closes: The kitchen closes 30 minutes before closing time.
+  lunch_takeaway: Lunch buffet takeaway
+  lunch_more: More about the lunch buffet
+  mild: Mild
+  medium: Medium
+  hot: Hot
+  and: and
+  included: included
+  disclaimer: >-
+    Please note that the prices and dishes in the menu are not always up to
+    date and may differ from the current price. If you have any questions,
+    feel free to call us on
+  disclaimer_end: We're happy to help!

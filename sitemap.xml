@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.orkidethai.com/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/" />
@@ -12,11 +12,47 @@
   </url>
   <url>
     <loc>https://www.orkidethai.com/en/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.orkidethai.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orkidethai.com/" />
+  </url>
+  <url>
+    <loc>https://www.orkidethai.com/takeaway/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/takeaway/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orkidethai.com/en/takeaway/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orkidethai.com/takeaway/" />
+  </url>
+  <url>
+    <loc>https://www.orkidethai.com/en/takeaway/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/takeaway/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orkidethai.com/en/takeaway/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orkidethai.com/takeaway/" />
+  </url>
+  <url>
+    <loc>https://www.orkidethai.com/lunch/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/lunch/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orkidethai.com/en/lunch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orkidethai.com/lunch/" />
+  </url>
+  <url>
+    <loc>https://www.orkidethai.com/en/lunch/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.orkidethai.com/lunch/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orkidethai.com/en/lunch/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orkidethai.com/lunch/" />
   </url>
 </urlset>

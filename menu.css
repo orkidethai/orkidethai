@@ -1,0 +1,518 @@
+/* Menu page (/meny/). Loaded after style.css. */
+
+.menu-page {
+  --menu-paper: #f6f1f8;
+  --menu-ink: #2e1430;
+  --menu-muted: #5f4762;
+  --menu-pill: #e2d2ea;
+  --menu-leader: #a68cb0;
+  --menu-accent: #732a6e;
+
+  background: #732a6e;
+  color: #eff0ed;
+  padding-bottom: 3rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Intro: heading and PDF download, nothing else */
+
+.menu-intro {
+  width: min(100%, 60rem);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem) 1rem;
+  text-align: center;
+}
+
+.menu-intro h1 {
+  font-size: 5rem;
+  font-weight: bold;
+  font-style: italic;
+  font-family: 'Times New Roman', Times, serif;
+  margin-bottom: 0.75rem;
+}
+
+.menu-intro-when {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Lunch page: one light card (the same panel as the takeaway menu) holding
+   a sub-card per group of buffet dishes. Sub-cards stay quieter than the
+   card: white, thin border, no shadow. */
+
+/* Two classes, so this wins over .menu-paper further down */
+.lunch-page .lunch-card {
+  width: min(100% - 2rem, 62rem);
+  /* Nothing sits between the title and the card here, unlike the takeaway page */
+  margin-top: 0.5rem;
+}
+
+.lunch-card-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.lunch-when {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.lunch-price {
+  color: var(--menu-accent);
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-top: 0.25rem;
+}
+
+/* The food, then what the price includes. The second line is a smaller,
+   quieter footnote to the first, so the eye can stop after the food */
+.lunch-headline,
+.lunch-included {
+  font-weight: normal;
+  text-wrap: balance;
+}
+
+.lunch-headline {
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.lunch-included {
+  color: var(--menu-muted);
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+.lunch-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.lunch-group {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--menu-pill);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.75rem 1rem;
+}
+
+/* The takeaway menu's pill heading, a size smaller */
+.lunch-group-title {
+  background: var(--menu-pill);
+  color: var(--menu-accent);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  padding: 0.4rem 1rem;
+  border-radius: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Bulleted and left-aligned, so every dish starts at the same place and a
+   list reads top to bottom, starting right under its pill */
+.lunch-dishes {
+  list-style: disc;
+  padding-left: 1.6rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.lunch-dishes li::marker {
+  color: var(--menu-accent);
+}
+
+.lunch-dishes li + li {
+  margin-top: 0.2rem;
+}
+
+.lunch-takeaway {
+  text-align: center;
+  border-top: 1px solid var(--menu-pill);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.lunch-takeaway h2 {
+  color: var(--menu-accent);
+  font-size: 1.2rem;
+}
+
+.lunch-takeaway p {
+  line-height: 1.5;
+  text-wrap: balance;
+  margin-top: 0.25rem;
+}
+
+/* Two columns on phones too: tighter spacing and a narrower pill make room
+   for them, text size stays the same. Long dishes wrap under their bullet */
+@media (max-width: 599px) {
+  .lunch-page .lunch-card {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .lunch-card-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .lunch-groups {
+    gap: 0.5rem;
+  }
+
+  .lunch-group {
+    padding: 0.5rem 0.5rem 0.75rem;
+  }
+
+  .lunch-group-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .lunch-dishes {
+    padding-left: 1.1rem;
+  }
+
+  .lunch-dishes li + li {
+    margin-top: 0.15rem;
+  }
+}
+
+/* Below this, two columns squeeze the pills and split words */
+@media (max-width: 349px) {
+  .lunch-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .lunch-groups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .lunch-page .lunch-card {
+    width: calc(100% - 1rem);
+  }
+}
+
+/* Same look as the homepage menu buttons, a size smaller */
+.menu-pdf-button {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border-radius: 1rem;
+  background: #eff0ed;
+  color: var(--menu-accent);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.menu-pdf-button:hover {
+  color: #8d88a7;
+}
+
+.menu-disclaimer {
+  color: var(--menu-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  border-top: 1px solid var(--menu-pill);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.menu-disclaimer a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Category chips: sticky under the fixed header */
+
+.menu-chips {
+  position: sticky;
+  top: 50px;
+  z-index: 10;
+  background: #732a6e;
+}
+
+/* style.css styles every `nav ul` / `nav li` for the top bar (right-aligned,
+   50px tall); undo that here. The buttons wrap and stay centred, so on the
+   narrowest phones nothing is ever scrolled out of reach. */
+.menu-chips ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem clamp(1rem, 4vw, 3rem);
+  width: min(100%, 72rem);
+  margin: 0 auto;
+}
+
+.menu-chips li {
+  height: auto;
+}
+
+.menu-chips a {
+  display: block;
+  white-space: nowrap;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(239, 240, 237, 0.45);
+  color: #eff0ed;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu-chips a:hover {
+  background: rgba(239, 240, 237, 0.15);
+}
+
+/* The menu itself */
+
+.menu-paper {
+  width: min(100% - 2rem, 72rem);
+  margin: 1.5rem auto 0;
+  background: var(--menu-paper);
+  color: var(--menu-ink);
+  border-radius: 1rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem;
+}
+
+/* Good to know before ordering; the homepage says the same under its hours */
+.menu-kitchen-line {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* One line pointing to the lunch page; not part of the takeaway menu itself */
+.menu-lunch-line {
+  text-align: center;
+  line-height: 1.5;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--menu-pill);
+}
+
+.menu-lunch-line a {
+  color: var(--menu-accent);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Where page 2 of the printed menu starts */
+.menu-page-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 1.5rem;
+  color: var(--menu-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-page-divider::before,
+.menu-page-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--menu-leader);
+}
+
+.menu-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: var(--menu-muted);
+  margin-bottom: 1rem;
+}
+
+.menu-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.chili {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.menu-section {
+  /* Leave room for the fixed header and the sticky chips when jumping here */
+  scroll-margin-top: 120px;
+  /* Space below, not above, so both desktop columns start at the same height */
+  padding-bottom: 1.5rem;
+}
+
+.menu-section-title {
+  background: var(--menu-pill);
+  color: var(--menu-accent);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  margin-bottom: 1rem;
+  break-after: avoid;
+}
+
+.menu-group {
+  break-inside: avoid;
+}
+
+.menu-group + .menu-group {
+  border-top: 1px solid var(--menu-pill);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.menu-group-title {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--menu-accent);
+  margin-bottom: 0.25rem;
+}
+
+.menu-note {
+  color: var(--menu-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  /* No single word left alone on the last line */
+  text-wrap: pretty;
+}
+
+/* A note for a whole section sits above its first group heading */
+.menu-section-intro {
+  margin-bottom: 1rem;
+}
+
+.menu-items {
+  list-style: none;
+}
+
+.menu-item {
+  padding: 0.45rem 0;
+}
+
+.menu-item-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.menu-nr {
+  min-width: 2rem;
+  flex: none;
+}
+
+.menu-spicy {
+  display: inline-flex;
+  vertical-align: -0.1em;
+  white-space: nowrap;
+}
+
+.menu-leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--menu-leader);
+  transform: translateY(-0.25em);
+}
+
+.menu-price {
+  flex: none;
+  white-space: nowrap;
+  /* "137 kr" on the English menu, not "137 KR" like the dish name */
+  text-transform: none;
+}
+
+.menu-desc,
+.menu-parts {
+  color: var(--menu-muted);
+  line-height: 1.4;
+  margin-top: 0.1rem;
+}
+
+.menu-item:has(.menu-nr) .menu-desc,
+.menu-item:has(.menu-nr) .menu-parts {
+  padding-left: 2.35rem;
+}
+
+.menu-parts {
+  list-style-position: inside;
+}
+
+/* Two columns once there is room for them */
+@media (min-width: 900px) {
+  .menu-sections {
+    columns: 2;
+    column-gap: 3.5rem;
+  }
+
+  /* Keep each section whole, so a heading is never separated from its dishes */
+  .menu-section {
+    break-inside: avoid;
+    scroll-margin-top: 160px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Small enough that "Takeaway-meny" stays on one line on a phone */
+  .menu-intro h1 {
+    font-size: 2.75rem;
+  }
+
+  .menu-paper {
+    width: calc(100% - 1rem);
+  }
+}
+
+/* Narrow phones: tighter buttons keep the sticky bar to one row, so it
+   never covers the heading a button jumps to */
+@media (max-width: 400px) {
+  .menu-chips ul {
+    gap: 0.4rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .menu-chips a {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .menu-intro h1 {
+    font-size: 2.4rem;
+  }
+}

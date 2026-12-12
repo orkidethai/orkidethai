@@ -1,0 +1,76 @@
+{% comment %}
+  Restaurant schema with the takeaway menu as Menu/MenuSection/MenuItem, for
+  Google. Built from _data/menu.yml in the page's language, the same way as
+  the visible menu in _includes/menu.html.
+{% endcomment %}
+{%- assign menu = site.data.menu -%}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}{%- assign tr = site.data.menu_en -%}{%- else -%}{%- assign tr = nil -%}{%- endif -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Orkide Thai Restaurang",
+    "alternateName": "Orkidé Thai",
+    "url": "https://www.orkidethai.com{{ t.home_url }}",
+    "telephone": "+46 325 766 99",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Storgatan 19",
+      "postalCode": "514 33",
+      "addressLocality": "Tranemo",
+      "addressCountry": "SE"
+    },
+    "hasMenu": {
+      "@type": "Menu",
+      "name": {{ page.menu_name | jsonify }},
+      "url": "https://www.orkidethai.com{{ t.takeaway_url }}",
+      "inLanguage": "{{ lang }}",
+      "hasMenuSection": [
+        {% for section in menu.sections %}
+        {
+          "@type": "MenuSection",
+          "name": {{ tr[section.title] | default: section.title | jsonify }},
+          {% assign untitled = section.groups | where_exp: "g", "g.title == nil" %}
+          {% assign titled = section.groups | where_exp: "g", "g.title != nil" %}
+          {% if titled.size > 0 %}
+          "hasMenuSection": [
+            {% for group in titled %}
+            {
+              "@type": "MenuSection",
+              "name": {{ tr[group.title] | default: group.title | jsonify }},
+              "hasMenuItem": [
+                {% for item in group.items %}
+                {
+                  "@type": "MenuItem",
+                  "name": {{ tr[item.name] | default: item.name | jsonify }},
+                  {% if item.desc %}"description": {{ tr[item.desc] | default: item.desc | jsonify }},{% endif %}
+                  "offers": { "@type": "Offer", "price": "{{ item.price }}", "priceCurrency": "SEK" }
+                }{% unless forloop.last %},{% endunless %}
+                {% endfor %}
+              ]
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+          {% else %}
+          "hasMenuItem": [
+            {% for group in untitled %}
+            {% assign last_group = forloop.last %}
+            {% for item in group.items %}
+            {
+              "@type": "MenuItem",
+              "name": {{ tr[item.name] | default: item.name | jsonify }},
+              {% if item.parts %}{% capture parts %}{% for part in item.parts %}{{ tr[part] | default: part }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}"description": {{ parts | jsonify }},{% elsif item.desc %}"description": {{ tr[item.desc] | default: item.desc | jsonify }},{% endif %}
+              "offers": { "@type": "Offer", "price": "{{ item.price }}", "priceCurrency": "SEK" }
+            }{% unless forloop.last and last_group %},{% endunless %}
+            {% endfor %}
+            {% endfor %}
+          ]
+          {% endif %}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  }
+</script>

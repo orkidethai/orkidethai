@@ -1,0 +1,29 @@
+{% comment %}
+  Texts for the lunch page in the page's language, for its head and body
+  (_includes/lunch.html). Sets lunch, t, tr, included_sentence and
+  lunch_description. Prices, times and buffet contents come from the lunch
+  block in _data/menu.yml, English from _data/menu_en.yml.
+{% endcomment -%}
+{%- assign lunch = site.data.menu.lunch -%}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if page.lang == "en" -%}{%- assign tr = site.data.menu_en -%}{%- else -%}{%- assign tr = nil -%}{%- endif -%}
+{%- assign days = tr[lunch.days] | default: lunch.days -%}
+{%- assign hours = tr[lunch.hours] | default: lunch.hours -%}
+{%- assign headline = tr[lunch.headline] | default: lunch.headline -%}
+{%- assign included = lunch.rows | where: "label", "Ingår" | first -%}
+{%- capture included_sentence -%}
+{%- for item in included.items -%}
+{%- assign word = tr[item] | default: item -%}
+{%- if forloop.first -%}{{ word }}{%- elsif forloop.last -%}{{ " " }}{{ t.and }}{{ " " }}{{ word | downcase }}{%- else -%}, {{ word | downcase }}{%- endif -%}
+{%- endfor %} {{ t.included }}
+{%- endcapture -%}
+{%- if page.lang == "en" -%}
+{%- capture lunch_description -%}
+Lunch buffet at Orkide Thai in Tranemo, {{ days }} {{ hours }}, {{ lunch.buffet_price }} kr. {{ headline }}. {{ included_sentence }}. Also as takeaway, {{ lunch.takeaway_price }} kr.
+{%- endcapture -%}
+{%- else -%}
+{%- capture lunch_description -%}
+Lunchbuffé hos Orkide Thai i Tranemo, {{ days | downcase }} {{ hours }}, {{ lunch.buffet_price }} kr. {{ headline }}. {{ included_sentence }}. Även som takeaway, {{ lunch.takeaway_price }} kr.
+{%- endcapture -%}
+{%- endif -%}

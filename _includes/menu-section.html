@@ -1,0 +1,34 @@
+{% comment %}
+  One menu section (heading plus its dishes). Used by _includes/menu.html,
+  which sets `t` (interface texts) and `tr` (English menu texts, or nil).
+{% endcomment %}
+{% assign section = include.section %}
+<section class="menu-section" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
+  <h2 class="menu-section-title" id="{{ section.id }}-title">{{ tr[section.title] | default: section.title }}</h2>
+  {% if section.intro %}<p class="menu-note menu-section-intro">{{ tr[section.intro] | default: section.intro }}</p>{% endif %}
+  {% for group in section.groups %}
+  <div class="menu-group">
+    {% if group.title %}<h3 class="menu-group-title">{{ tr[group.title] | default: group.title }}</h3>{% endif %}
+    {% if group.note %}<p class="menu-note">{{ tr[group.note] | default: group.note }}</p>{% endif %}
+    <ul class="menu-items">
+      {% for item in group.items %}
+      <li class="menu-item">
+        <div class="menu-item-line">
+          {% if item.nr %}<span class="menu-nr">{{ item.nr }}.</span>{% endif %}
+          <span class="menu-name">{{ tr[item.name] | default: item.name }}{% if item.spicy and item.spicy > 0 %}&nbsp;<span class="menu-spicy">{% for i in (1..item.spicy) %}<svg class="chili" aria-hidden="true"><use href="#chili" /></svg>{% endfor %}<span class="visually-hidden">, {% case item.spicy %}{% when 1 %}{{ t.mild | downcase }}{% when 2 %}{{ t.medium | downcase }}{% else %}{{ t.hot | downcase }}{% endcase %}</span></span>{% endif %}</span>
+          <span class="menu-leader" aria-hidden="true"></span>
+          <span class="menu-price"><span aria-hidden="true">{{ item.price }}{{ t.currency }}</span><span class="visually-hidden">{{ item.price }} {{ t.currency_spoken }}</span></span>
+        </div>
+        {% if item.desc %}<p class="menu-desc">{{ tr[item.desc] | default: item.desc }}</p>{% endif %}
+        {% if item.parts %}
+        <ol class="menu-parts">
+          {% for part in item.parts %}<li>{{ tr[part] | default: part }}</li>{% endfor %}
+        </ol>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  {% if section.note %}<p class="menu-note">{{ tr[section.note] | default: section.note }}</p>{% endif %}
+</section>

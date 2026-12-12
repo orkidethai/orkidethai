@@ -1,0 +1,464 @@
+# Takeaway menu for /takeaway/ (via _includes/menu.html) and the lunch
+# buffet for /lunch/.
+#
+# Source: the printed takeaway menu, pdfs/Orkide_Thai_Meny.pdf.
+# When the restaurant sends a new PDF, update the prices here and run
+#   python3 _tools/check_menu.py
+# which compares every price in this file with the PDF.
+#
+# price: whole kronor. spicy: 0 none, 1 mild, 2 medium, 3 stark.
+# page: 2 marks sections printed on page 2 of the PDF; the web page shows
+# page 1 and page 2 as separate blocks, divided by page2_title.
+# Numbers 39, 45 and 50 do not exist on the printed menu; keep the
+# numbering as printed, customers order by number.
+
+lunch:
+  buffet_price: 144
+  takeaway_price: 139
+  days: Onsdag-fredag
+  hours: "11.30-14.00"
+  takeaway_desc: du får en låda och fyller den själv från buffén
+  # What is usually on the buffet. Dishes rotate, so keep it general.
+  headline: Ett tiotal varmrätter och sushi
+  rows:
+    - label: Wok & curry
+      items: [Kyckling wok/curry, Biff wok/curry, Skaldjur wok/curry, Vegetarisk wok]
+    - label: Grillat
+      items: [Kinesiskt marinerat fläsk, Grillad kyckling med jordnötssås]
+    - label: Friterat
+      items: [Friterad kyckling, Vegetariska vårrullar, Pommes]
+    - label: Till det
+      items: [Ris, Stekt ris, Stekta nudlar, Tom yum-soppa]
+    - label: Sushi
+      items: [Makirullar, Nigiri]
+    - label: Ingår
+      items: [Salladsbuffé, Läsk, Kaffe, Glass]
+
+page2_title: Kinesiskt och sushi
+
+# The category buttons on /takeaway/. Broad parts of the menu rather than
+# every section: a section like "Kycklingfilé" is not where all the chicken
+# is. Each target is the id of the section the button jumps to.
+nav:
+  - label: Thai
+    target: forratter
+  - label: Kinesiskt
+    target: kinesiska-ratter
+  - label: Sushi
+    target: sushi
+
+sections:
+  - id: forratter
+    title: Förrätter
+    groups:
+      - items:
+          - nr: "1"
+            name: Vårrullar
+            desc: Gör ditt val mellan vegetariska minivårrullar 12 st eller hemgjorda stora vårrullar 2 st
+            price: 75
+          - nr: "2"
+            name: Tom Yum Gong
+            desc: Räksoppa med kokosmjölk och limejuice
+            price: 90
+            spicy: 1
+          - nr: "3"
+            name: Tom Yum Gai
+            desc: Kycklingsoppa med kokosmjölk och limejuice
+            price: 85
+            spicy: 1
+          - nr: "C"
+            name: Pekingsoppa
+            desc: Kyckling med grönsaker
+            price: 85
+            spicy: 1
+
+  - id: grillspett
+    title: Grillspett
+    groups:
+      - items:
+          - nr: "4"
+            name: Sate Gai
+            desc: Kycklinggrillspett med jordnötssås
+            price: 137
+          - nr: "5"
+            name: Sate Moo
+            desc: Fläskköttsgrillspett med jordnötssås
+            price: 143
+          - nr: "6"
+            name: Blandade grillspett
+            desc: Kycklingfilé, fläskkött med jordnötssås
+            price: 143
+          - name: Grillad tofu
+            desc: Med jordnötssås
+            price: 143
+
+  - id: kycklingfile
+    title: Kycklingfilé
+    groups:
+      - items:
+          - nr: "7"
+            name: Stekt kycklingfilé
+            desc: Med vitlökschili och thailändsk basilika
+            price: 137
+            spicy: 3
+          - nr: "8"
+            name: Kycklingfilé
+            desc: Med panang curry, kokosmjölk och limeblad
+            price: 137
+          - nr: "9"
+            name: Kycklingfilé
+            desc: Med gul curry, ananas och kokosmjölk
+            price: 137
+          - nr: "10"
+            name: Kycklingfilé
+            desc: Med röd curry, basilika och kokosmjölk
+            price: 137
+            spicy: 3
+          - nr: "11"
+            name: Kycklingfilé
+            desc: Med massaman curry, kokosmjölk, ingefära och cashewnötter
+            price: 137
+          - nr: "12"
+            name: Stekt kycklingfilé
+            desc: Med grönsaker och cashewnötter
+            price: 137
+            spicy: 1
+          - nr: "13"
+            name: Stekt kycklingfilé
+            desc: Med grönsaker och chilipasta
+            price: 137
+            spicy: 2
+          - nr: "14"
+            name: Friterad kycklingfilé
+            desc: Med sötsur sås eller currysås
+            price: 147
+
+  - id: notkott
+    title: Nötkött
+    groups:
+      - items:
+          - nr: "15"
+            name: Biff
+            desc: Med röd curry, basilika och kokosmjölk
+            price: 149
+            spicy: 2
+          - nr: "16"
+            name: Biff
+            desc: Med panang curry, limeblad och kokosmjölk
+            price: 149
+          - nr: "17"
+            name: Biff
+            desc: Med massaman curry, ingefära och cashewnötter
+            price: 149
+          - nr: "18"
+            name: Stekt biff
+            desc: Med vitlökschili och thailändsk basilika
+            price: 149
+            spicy: 3
+          - nr: "19"
+            name: Stekt biff
+            desc: Med grönsaker och chilipasta
+            price: 149
+            spicy: 2
+
+  - id: stora-rakor
+    title: Stora räkor
+    groups:
+      - items:
+          - nr: "20"
+            name: Stora räkor
+            desc: Med gul curry, ananas och kokosmjölk
+            price: 157
+          - nr: "21"
+            name: Stora räkor
+            desc: Med panang curry, kokosmjölk och limeblad
+            price: 157
+          - nr: "22"
+            name: Stora räkor
+            desc: Med massaman curry, kokosmjölk, ingefära och cashewnötter
+            price: 157
+            spicy: 1
+          - nr: "23"
+            name: Stora räkor
+            desc: Med röd curry, basilika och kokosmjölk
+            price: 157
+            spicy: 3
+          - nr: "24"
+            name: Stekta stora räkor
+            desc: Med vitlökschili och thailändsk basilika
+            price: 157
+            spicy: 3
+          - nr: "25"
+            name: Stekta skaldjur
+            desc: Med grönsaker och chilipasta
+            price: 163
+            spicy: 2
+          - nr: "26"
+            name: Friterade stora räkor
+            desc: Med sötsur sås eller currysås
+            price: 157
+
+  - id: specialratter
+    title: Specialrätter
+    note: Vegetariskt och veganskt finns som alternativ.
+    groups:
+      - items:
+          - nr: "27"
+            name: Stekta grönsaker
+            desc: Med ostronsås
+            price: 137
+          - nr: "28"
+            name: Grönsaker
+            desc: Med panang curry, kokosmjölk och limeblad
+            price: 137
+          - nr: "29"
+            name: Stekt ris
+            desc: Med kycklingfilé och räkor
+            price: 149
+          - nr: "30"
+            name: Stekta äggnudlar
+            desc: Med kycklingfilé och räkor
+            price: 149
+          - nr: "31"
+            name: Pad Thai
+            desc: Stekta äggnudlar med kycklingfilé och räkor i ostronsås och nötter
+            price: 149
+
+  - id: tre-sma-ratter
+    title: Tre små rätter
+    groups:
+      - items:
+          - nr: "K1"
+            name: Kockens kombination
+            parts:
+              - Friterade jätteräkor med sötsur sås
+              - Kycklingfilé på grillspett med jordnötssås
+              - Stekt biff med champinjoner och bambuskott
+            price: 162
+          - nr: "K2"
+            name: Stark kombination
+            parts:
+              - Friterade jätteräkor med sötsur sås
+              - Kycklingfilé på grillspett med jordnötssås
+              - Stekt kycklingfilé med stark basilika
+            price: 162
+            spicy: 2
+          - nr: "K3"
+            name: Nasi goreng
+            desc: Stekt ris med kyckling, biff, räkor och curry
+            price: 149
+
+  - id: kinesiska-ratter
+    title: Kinesiska rätter
+    page: 2
+    groups:
+      - items:
+          - nr: "32"
+            name: Stekt kycklingfilé
+            desc: Champinjoner och bambuskott
+            price: 137
+          - nr: "33"
+            name: Stekt kycklingfilé
+            desc: Gul curry och grönsaker
+            price: 137
+          - nr: "34"
+            name: Stekt kycklingfilé
+            desc: Ananas
+            price: 137
+          - nr: "35"
+            name: Stekt kycklingfilé
+            desc: Grönsaker i BBQ-sås
+            price: 137
+      - items:
+          - nr: "36"
+            name: Stekt biff
+            desc: Champinjoner och bambuskott
+            price: 149
+          - nr: "37"
+            name: Stekt biff
+            desc: Gul curry och grönsaker
+            price: 149
+          - nr: "38"
+            name: Stekt biff
+            desc: Blandade grönsaker
+            price: 149
+          - nr: "40"
+            name: Stekt biff
+            desc: Grönsaker i BBQ-sås
+            price: 149
+          - nr: "41"
+            name: Stekt biff
+            desc: Gul lök och purjolök
+            price: 149
+      - items:
+          - nr: "42"
+            name: Stekta stora räkor
+            desc: Champinjoner och bambuskott
+            price: 157
+          - nr: "43"
+            name: Stekta stora räkor
+            desc: Gul curry och grönsaker
+            price: 157
+          - nr: "44"
+            name: Stekta stora räkor
+            desc: Grönsaker i BBQ-sås
+            price: 157
+      - items:
+          - nr: "46"
+            name: Stekt fläskkött
+            desc: Champinjoner och bambuskott
+            price: 155
+          - nr: "47"
+            name: Stekt fläskkött
+            desc: Blandade grönsaker
+            price: 155
+          - nr: "48"
+            name: Stekt fläskkött
+            desc: Grönsaker i BBQ-sås
+            price: 155
+          - nr: "49"
+            name: Stekt fläskkött
+            desc: Grönsaker i chilipasta
+            price: 155
+            spicy: 2
+      - items:
+          - nr: "51"
+            name: Grillad anka
+            desc: Ananas
+            price: 159
+          - nr: "52"
+            name: Grillad anka
+            desc: Champinjoner
+            price: 159
+          - nr: "53"
+            name: Grillad anka
+            desc: Grönsaker i BBQ-sås
+            price: 159
+      - items:
+          - nr: "54"
+            name: Stekt bläckfisk
+            desc: Grönsaker
+            price: 155
+          - nr: "55"
+            name: Stekt bläckfisk
+            desc: Grönsaker i BBQ-sås
+            price: 155
+          - nr: "56"
+            name: Stekt bläckfisk
+            desc: Grönsaker i chilipasta
+            price: 155
+            spicy: 2
+
+  - id: tillbehor
+    title: Tillbehör
+    page: 2
+    groups:
+      - items:
+          - name: Extra cashewnötter
+            price: 15
+          - name: Extra sås
+            price: 20
+          - name: Extra ris
+            price: 30
+          - name: Extra grönsaker
+            price: 70
+          - name: Wokade äggnudlar
+            price: 60
+          - name: Äggnudlar i stället för ris
+            price: 30
+          - name: Grönsaker i stället för ris
+            price: 40
+
+  - id: sushi
+    title: Sushi
+    page: 2
+    # Shown under the section title; applies to both Nigiri and Maki, as in
+    # the PDF where it sits under the SUSHI heading
+    intro: Gör din egen sushitallrik (minst 8 bitar). Pris per bit.
+    groups:
+      - title: Nigiri
+        items:
+          - name: Lax
+            price: 13
+          - name: Flamberad lax
+            price: 14
+          - name: Crabfish
+            price: 13
+          - name: Räkor
+            price: 13
+          - name: Omelett
+            price: 13
+          - name: Avokado
+            price: 13
+          - name: Tofu
+            price: 13
+          - name: Tonfisk
+            price: 13
+      - title: Maki/rullar
+        # Rolls are made fresh, so a kind is half a roll or a whole roll
+        # (Tony, 2026-12-12; replaces the PDF's note on extra add-ons).
+        # &nbsp; keeps "(4 bitar)" from breaking across lines.
+        note: Varje sort måste beställas som halv rulle (4&nbsp;bitar) eller hel rulle (8&nbsp;bitar).
+        items:
+          - name: Tofu
+            price: 13
+          - name: Friterad kyckling
+            price: 13
+          - name: Rå lax
+            price: 13
+          - name: Friterade räkor
+            price: 14
+          - name: California
+            price: 13
+          - name: Crabfish
+            price: 13
+          - name: Vegetarisk
+            price: 13
+          - name: Flamberad lax
+            price: 15
+      - title: Mixed sushi
+        note: Går ej att förändra.
+        items:
+          - name: 8 bitar
+            price: 105
+          - name: 10 bitar
+            price: 129
+          - name: 12 bitar
+            price: 149
+          - name: 14 bitar
+            price: 169
+      - title: Familjesushi
+        note: Går ej att förändra.
+        items:
+          - name: 50 bitar
+            desc: 18 nigiri och 32 rullar
+            price: 585
+      - title: Tillbehör
+        items:
+          - name: Extra chilimajonäs
+            price: 15
+          - name: Extra sjögrässallad
+            price: 35
+          - name: Extra ingefära
+            price: 25
+
+  - id: bowl
+    title: Bowl och dumplings
+    page: 2
+    groups:
+      - title: Bowl
+        items:
+          - name: Friterad kyckling
+            price: 150
+          - name: Friterade räkor
+            price: 159
+          - name: Rå lax
+            price: 150
+          - name: Grillad lax
+            price: 159
+          - name: Tofu
+            price: 150
+      - title: Dumplings
+        items:
+          - name: Kyckling 10 st
+            price: 140

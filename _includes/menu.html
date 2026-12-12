@@ -1,0 +1,57 @@
+{% comment %}
+  Renders the takeaway menu from _data/menu.yml. Used by takeaway/index.html.
+  Sections are laid out like the printed PDF: page 1 as one two-column block,
+  then a divider, then page 2 as its own two-column block.
+  In the page's language: on /en/ pages, menu texts come from menu_en.yml
+  (`tr[text] | default: text` falls back to Swedish if one is missing).
+{% endcomment %}
+{% assign menu = site.data.menu %}
+{% assign lang = page.lang | default: "sv" %}
+{% assign t = site.data.i18n[lang] %}
+{% if page.lang == "en" %}{% assign tr = site.data.menu_en %}{% else %}{% assign tr = nil %}{% endif %}
+{% assign page1 = menu.sections | where_exp: "s", "s.page != 2" %}
+{% assign page2 = menu.sections | where: "page", 2 %}
+<svg class="menu-defs" aria-hidden="true" focusable="false">
+  <symbol id="chili" viewBox="0 0 24 24">
+    <path d="M4.5 20.5c7-1 12.5-6.5 13.5-13" fill="none" stroke="#d42a1e" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M18 7.5c-.2-2 .8-3.6 3-4.5" fill="none" stroke="#3f8a35" stroke-width="2" stroke-linecap="round" />
+  </symbol>
+</svg>
+
+<nav class="menu-chips" aria-label="{{ t.menu_categories }}">
+  <ul>
+    {% for item in menu.nav %}
+    <li><a href="#{{ item.target }}">{{ tr[item.label] | default: item.label }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<div class="menu-paper">
+  <p class="menu-kitchen-line">{{ t.kitchen_closes }}</p>
+
+  <p class="menu-lunch-line">
+    <strong>{{ t.lunch_takeaway }}:</strong> {{ tr[menu.lunch.takeaway_desc] | default: menu.lunch.takeaway_desc }}, <span aria-hidden="true">{{ menu.lunch.takeaway_price }}{{ t.currency }}</span><span class="visually-hidden">{{ menu.lunch.takeaway_price }} {{ t.currency_spoken }}</span><br>
+    <a href="{{ t.lunch_url }}">{{ t.lunch_more }}</a>
+  </p>
+
+  <p class="menu-legend">
+    <span><svg class="chili" aria-hidden="true"><use href="#chili" /></svg> {{ t.mild }}</span>
+    <span><svg class="chili" aria-hidden="true"><use href="#chili" /></svg><svg class="chili" aria-hidden="true"><use href="#chili" /></svg> {{ t.medium }}</span>
+    <span><svg class="chili" aria-hidden="true"><use href="#chili" /></svg><svg class="chili" aria-hidden="true"><use href="#chili" /></svg><svg class="chili" aria-hidden="true"><use href="#chili" /></svg> {{ t.hot }}</span>
+  </p>
+
+  <div class="menu-sections">
+    {% for section in page1 %}{% include menu-section.html section=section %}{% endfor %}
+  </div>
+
+  <p class="menu-page-divider"><span>{{ tr[menu.page2_title] | default: menu.page2_title }}</span></p>
+
+  <div class="menu-sections">
+    {% for section in page2 %}{% include menu-section.html section=section %}{% endfor %}
+  </div>
+
+  <p class="menu-disclaimer">
+    {{ t.disclaimer }}
+    <a href="tel:+4632576699">0325 - 766 99</a>. {{ t.disclaimer_end }}
+  </p>
+</div>

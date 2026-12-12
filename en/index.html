@@ -1,3 +1,9 @@
+---
+# Built by Jekyll: header, photo grid and footer come from _includes/.
+# Swedish version: index.html.
+lang: en
+alt_url: /
+---
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,9 +45,13 @@
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": "Orkide Thai Restaurang",
+      "alternateName": "Orkidé Thai",
       "image": "https://www.orkidethai.com/pictures/restaurant-hero.jpg",
       "url": "https://www.orkidethai.com/en/",
       "telephone": "+46 325 766 99",
+      "email": "orkidethaitranemo@gmail.com",
+      "menu": "https://www.orkidethai.com/en/takeaway/",
+      "hasMenu": "https://www.orkidethai.com/en/takeaway/",
       "servesCuisine": [
         "Thai",
         "Sushi",
@@ -55,6 +65,11 @@
         "postalCode": "514 33",
         "addressLocality": "Tranemo",
         "addressCountry": "SE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 57.48457,
+        "longitude": 13.35327
       },
       "openingHoursSpecification": [
         {
@@ -100,42 +115,7 @@
 
 <body>
 
-  <header>
-    <nav>
-
-      <ul class="navbar">
-        <li>Orkide Thai</li>
-        <li class="hideOnMobile"><a href="#om-oss-jump">About</a></li>
-        <li class="hideOnMobile"><a href="#meny-jump">Menu</a></li>
-        <li class="hideOnMobile"><a href="#kontakt-jump">Contact</a></li>
-        <li><a href="/" hreflang="sv" lang="sv"><img src="../svg/flag-se.svg" alt="Svenska" width="28" height="21"></a></li>
-        <li class="hideOnDesktop" onclick="showSidebar()">
-          <a href="#">
-            <svg xmlns="http://www.w3.org/2000/svg" height="28" viewBox="0 -960 960 960" width="28" fill="#eff0ed">
-              <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
-            </svg>
-          </a>
-        </li>
-      </ul>
-
-      <ul class="sidebar">
-        <li onclick="hideSidebar()">
-          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="26" viewBox="0 -960 960 960" width="26"
-              fill="#e8eaed">
-              <path
-                d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
-            </svg>
-          </a>
-        </li>
-        <li onclick="hideSidebar()"><a href="#om-oss-jump">About</a></li>
-        <li onclick="hideSidebar()"><a href="#meny-jump">Menu</a></li>
-        <li onclick="hideSidebar()"><a href="#kontakt-jump">Contact</a></li>
-        <li onclick="hideSidebar()"><a href="/" hreflang="sv" lang="sv"><img src="../svg/flag-se.svg" alt="Svenska" width="28" height="21"></a></li>
-      </ul>
-
-
-    </nav>
-  </header>
+  {% include header.html %}
 
   <div class="hero">
     <img class="logga" id="om-oss-jump" src="../pictures/Logga-removebg-preview.png" alt="Orkide Thai logotype" width="620" height="141">
@@ -175,7 +155,7 @@
         <h2>Opening Hours</h2>
 
         <p class="lunch-info">
-          Lunch buffet served Wed - Fri 11:30 - 14:00
+          <a href="/en/lunch/">Lunch buffet served Wed - Fri <span class="lunch-time">11:30 - 14:00</span></a>
         </p>
 
         <div class="hours-list">
@@ -240,8 +220,7 @@
 
           <div class="column-meny">
 
-            <!-- TODO: replace with an English menu PDF once available; currently linking to the Swedish-only PDF -->
-            <a href="../pdfs/Orkide_Thai_Meny.pdf" target="_blank" rel="noopener noreferrer">Takeaway</a>
+            <a href="/en/takeaway/">Takeaway</a>
           </div>
 
           <!--
@@ -258,95 +237,10 @@
   </section>
 
 
-  <section class="images">
-    <div class="row-images">
-      <div class="column-images">
-        <picture>
-          <source srcset="../pictures/sushi-orkide-thai.webp" type="image/webp">
-          <img src="../pictures/sushi-orkide-thai.jpg" alt="Sushi dishes at Orkide Thai" style="width:100%" width="1400" height="1050" loading="lazy">
-        </picture>
-      </div>
-
-      <div class="column-images">
-        <picture>
-          <source srcset="../pictures/mat-serverad-orkide-thai.webp" type="image/webp">
-          <img src="../pictures/mat-serverad-orkide-thai.jpg" alt="Food served at Orkide Thai" style="width:100%" width="1400" height="1050" loading="lazy">
-        </picture>
-      </div>
-    </div>
-
-    <div class="row-images">
-      <div class="column-images">
-        <picture>
-          <source srcset="../pictures/thai-sushi-meny-orkide-thai.webp" type="image/webp">
-          <img src="../pictures/thai-sushi-meny-orkide-thai.jpg" alt="Thai and sushi menu at Orkide Thai" style="width:100%" width="1400" height="1050" loading="lazy">
-        </picture>
-      </div>
-
-      <div class="column-images">
-        <picture>
-          <source srcset="../pictures/tallrik-orkide-thai.webp" type="image/webp">
-          <img src="../pictures/tallrik-orkide-thai.jpg" alt="A plate from Orkide Thai Restaurant" style="width:100%" width="1400" height="1050" loading="lazy">
-        </picture>
-      </div>
-    </div>
-  </section>
+  {% include gallery.html %}
 
 
-  <section class="kontakt">
-    <div class="kontakt-container" id="kontakt-jump">
-
-      <div class="row-kontakt">
-
-        <div class="column-kontakt">
-          <h2>Contact</h2>
-          <p>Storgatan 19<br />514 33 Tranemo</p>
-          <p>Tel: <a href="tel:+4632576699">0325 - 766 99</a></p>
-          <p>
-            <a href="https://www.facebook.com/profile.php?id=100048098426376" target="_blank" rel="noopener noreferrer" aria-label="Visit Orkide Thai on Facebook">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="60" height="60">
-                <path fill="#3F51B5"
-                  d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z" />
-                <path fill="#FFF"
-                  d="M34.368,25H31v13h-5V25h-3v-4h3v-2.41c0.002-3.508,1.459-5.59,5.592-5.59H35v4h-2.287C31.104,17,31,17.6,31,18.723V21h4L34.368,25z" />
-              </svg>
-            </a>
-          </p>
-        </div>
-
-
-        <div class="column-kontakt">
-
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2144.629866884216!2d13.350795277330057!3d57.48463947377412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46507b61767df897%3A0x269d07aacee58eb5!2sOrkide%20Thai!5e0!3m2!1ssv!2sse!4v1726866287992!5m2!1ssv!2sse"
-            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-
-  <footer>
-    <p>
-      © 2026 Orkide Thai Restaurant Tranemo. All rights reserved.
-    </p>
-  </footer>
-
-  <script>
-    function showSidebar() {
-      const sidebar = document.querySelector(".sidebar");
-      sidebar.style.display = "flex";
-    }
-    function hideSidebar() {
-      const sidebar = document.querySelector(".sidebar");
-      sidebar.style.display = "none";
-    }
-  </script>
+  {% include footer.html %}
 
 
 </body>
