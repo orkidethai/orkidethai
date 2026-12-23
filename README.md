@@ -11,7 +11,7 @@ The restaurant previously had a website that was subpar. Tony took it upon himse
 GitHub Pages builds the site with Jekyll straight from `main`, so there is no
 build step before pushing. Plain HTML pages are copied as they are. Pages that
 start with `---` front matter are rendered by Jekyll. Folders starting with an
-underscore (`_data`, `_includes`, `_tools`) are never published, and
+underscore (`_data`, `_includes`, `_tools`, `_print`) are never published, and
 `_config.yml` keeps repo-only files such as this README off the site.
 
 ## Where things live
@@ -27,6 +27,7 @@ underscore (`_data`, `_includes`, `_tools`) are never published, and
   top bar on every page until the reopening time, and given to Google.
 - `menu.css`: styles for the takeaway and lunch pages. `style.css`: the rest.
 - `pdfs/Orkide_Thai_Meny.pdf`: the printed takeaway menu.
+- `_print/`: posters and signs, drawn in code. See `_print/README.md`.
 
 ## Preview
 
