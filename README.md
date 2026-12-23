@@ -23,6 +23,8 @@ underscore (`_data`, `_includes`, `_tools`) are never published, and
   text. `_data/i18n.yml`: the rest of the page texts in both languages.
 - `_includes/`: the shared top bar, contact/map ending, photo grid and the
   takeaway menu layout.
+- `_data/closure.yml`: dates and texts for a temporary closing. Shown under the
+  top bar on every page until the reopening time, and given to Google.
 - `menu.css`: styles for the takeaway and lunch pages. `style.css`: the rest.
 - `pdfs/Orkide_Thai_Meny.pdf`: the printed takeaway menu.
 

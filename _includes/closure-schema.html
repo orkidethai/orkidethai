@@ -1,0 +1,11 @@
+{% comment %}
+  The closing in _data/closure.yml as an entry for openingHoursSpecification.
+  Opens and closes at 00:00 is how Google wants "closed all day" written.
+{% endcomment %}
+        {
+          "@type": "OpeningHoursSpecification",
+          "opens": "00:00",
+          "closes": "00:00",
+          "validFrom": "{{ site.data.closure.first_day }}",
+          "validThrough": "{{ site.data.closure.last_day }}"
+        }

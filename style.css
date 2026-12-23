@@ -131,6 +131,91 @@ nav a:hover{
   cursor: pointer;
 }
 
+/* Notice about a temporary closing (_includes/closure.html): a light band as
+   wide as the top bar, with an orchid on spruce on each side of the text. It
+   scrolls away with the page; only the top bar stays. */
+.closure {
+  background: #f6f1f8;
+}
+
+.closure-card {
+  position: relative;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0.6rem;
+  color: #2e1430;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Title and dates share a line on computers, to keep the band low */
+.closure-title,
+.closure-dates {
+  display: inline-block;
+  font-weight: bold;
+}
+
+.closure-title {
+  margin-right: 0.4rem;
+  color: #732a6e;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+.closure-dates {
+  font-size: 1.2rem;
+}
+
+.closure-card::before,
+.closure-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.5rem;
+  width: 6rem;
+  height: 3.6rem;
+  background: url(svg/orchid.svg) center / auto 62% no-repeat,
+    url(svg/spruce.svg) center / contain no-repeat;
+  transform: translateY(-50%) rotate(-12deg);
+}
+
+.closure-card::after {
+  left: auto;
+  right: 0.5rem;
+  transform: translateY(-50%) scaleX(-1) rotate(-12deg);
+}
+
+/* On phones the dates get their own line, and the flowers sit beside the
+   title, the only line short enough to leave room */
+@media (max-width: 800px) {
+  .closure-title,
+  .closure-dates {
+    display: block;
+    margin-right: 0;
+    line-height: 1.2;
+  }
+
+  .closure-title {
+    font-size: 1.4rem;
+  }
+
+  .closure-card::before,
+  .closure-card::after {
+    top: 1.45rem;
+    width: 4rem;
+    height: 2.4rem;
+  }
+}
+
+/* The smallest phones have no room for them at all */
+@media (max-width: 350px) {
+  .closure-card::before,
+  .closure-card::after {
+    display: none;
+  }
+}
+
 .hero {
   height: clamp(18rem, 65vh, 40rem);
   width: 100%;

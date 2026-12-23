@@ -1,0 +1,17 @@
+{% comment %}
+  Notice about a temporary closing, from _data/closure.yml. The site is only
+  rebuilt on a push, so the visitor's browser removes the notice once the
+  restaurant has reopened. The script sits right after it to avoid a flash.
+{% endcomment %}
+{%- assign lang = page.lang | default: "sv" -%}
+{%- assign closure = site.data.closure[lang] -%}
+<aside class="closure" id="closure">
+  <div class="closure-card">
+    <p class="closure-title">{{ closure.title }}</p>
+    <p class="closure-dates">{{ closure.dates }}</p>
+    <p>{{ closure.open_again }}</p>
+  </div>
+</aside>
+<script>
+  if (Date.now() >= Date.parse("{{ site.data.closure.reopens }}")) document.getElementById("closure").remove();
+</script>

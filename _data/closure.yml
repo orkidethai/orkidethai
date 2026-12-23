@@ -1,0 +1,16 @@
+# Temporary closing. Shows a notice under the top bar on every page
+# (_includes/closure.html) and tells Google (_includes/closure-schema.html).
+# The notice hides itself at `reopens`. Next time: change the dates and texts.
+
+first_day: "2026-12-24"
+last_day: "2027-01-04"
+reopens: "2027-01-05T16:00:00+01:00"
+
+sv:
+  title: Julstängt
+  dates: 24 december - 4 januari
+  open_again: Vi öppnar igen tisdag 5 januari kl. 16.00
+en:
+  title: Closed for Christmas
+  dates: 24 December - 4 January
+  open_again: We open again Tuesday 5 January at 16.00
